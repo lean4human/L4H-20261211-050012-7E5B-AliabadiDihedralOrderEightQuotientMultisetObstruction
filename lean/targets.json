@@ -24,6 +24,30 @@
           "value": "判定在八阶二面体群中，阿贝尔化条件是否足以保证一个多重集可由两个双射的逐项右商实现。"
         }
       },
+      "review": {
+        "boundary_cases": "The size includes all repeated entries and identity entries. Equality of multisets retains repetitions of right quotients. Indexing from zero or one gives equivalent finite index sets after reindexing.",
+        "correspondence": {
+          "conclusion": "A witness multiset satisfies the size and abelianization conditions and cannot be obtained as the multiset of right quotients from any pair of bijective enumerations. Proving this existence claim answers the constructive branch of the original question.",
+          "correspondence": "Lean uses the dihedral group of the square, its canonical abelianization map and multiset product on the projected entries. Adding one to each Lean index identifies the domain with the paper’s indices. Mapping the entire index multiset to the right quotients retains repetitions.",
+          "definitions": "Section Two counts multiset entries with multiplicity. Definition Two dot One uses two bijections from the same index set onto the group and multiplies the first image by the inverse of the second. Proposition Two dot Three takes the product of canonical images in the abelianization.",
+          "hypotheses": "The ambient group is the symmetry group of the square. The witness has cardinality eight with multiplicities and its canonical images multiply to the identity in the abelianization. Each realizing function must be a bijection onto the entire group.",
+          "reviewer": "site-review-GCw_KV2k0Q_vLCZiNWDjVR_Zagllwn1USXN_atIhTKM",
+          "scope": "The frozen target records the existential claim in Problem Seven dot Two. The neighboring general question in Problem Seven dot Six ranges over all finite nonabelian groups. The prior Trureturing theorem for that question applies by specializing to the square dihedral group.",
+          "source_statement": "Mohsen Aliabadi independently poses Problem Seven dot Two on page seventeen of the second arXiv version. He asks for an eight-entry multiset in the square dihedral group that satisfies the abelianization condition and has no quotient realization, or a proof of nonexistence."
+        },
+        "dependencies": "The source definitions come from Aliabadi’s Definition Two dot One and Proposition Two dot Three. The frozen proposition uses Mathlib. Its affirmative proof uses the cited fixed Trureturing existence theorem.",
+        "domains": "The multiset is taken in the group of the square. Each of the two enumerations ranges over a common eight-element index set and takes values in that whole group.",
+        "evidence": {
+          "audit_sha256": "ff9c6fb7f47ded74c637934321e11e4553de2ddccbf528564d77a317e6adb47d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0494c5728e980fd458612bbdaefbbd14b53c446e0e27a0c8830f95299ad8867a"
+        },
+        "nonvacuity": "The square group admits bijections from the eight-element index set. The eightfold identity multiset satisfies the projected product condition and has a quotient realization using equal enumerations.",
+        "preparer": "site-publication-07480a42881969302025147524a113d507c3c2ac",
+        "reviewer": "site-review-GCw_KV2k0Q_vLCZiNWDjVR_Zagllwn1USXN_atIhTKM",
+        "source_sha256": "db417ca0e391506eac9a9878ccb2c6da6f33b46f67af4ddc481c689a60aa7c2e",
+        "target_digest": "f116ace75baeee2999a22a3624f0b80c25580f6f7607fa02d73bd4c745c3c248"
+      },
       "source": {
         "authors": [
           "Mohsen Aliabadi"
@@ -34,7 +58,7 @@
         "revision": "07480a42881969302025147524a113d507c3c2ac",
         "sha256": "db417ca0e391506eac9a9878ccb2c6da6f33b46f67af4ddc481c689a60aa7c2e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f116ace75baeee2999a22a3624f0b80c25580f6f7607fa02d73bd4c745c3c248"
     }
   }

@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $D_8$ be the dihedral group of order eight, the symmetry group of a square, and let $\\pi \\colon D_8 \\to D_8/[D_8,D_8]$ be the canonical map to its abelianization. Find a multiset $A$ of eight elements of $D_8$ such that",
+      "id": "group-and-cardinality",
+      "lean_fragment": "∃ A : Multiset (DihedralGroup 4),\n    A.card = 8",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $\\pi \\colon D_8 \\to D_8/[D_8,D_8]$ be the canonical map to its abelianization. Find a multiset $A$ of eight elements of $D_8$ such that\n$$\n\\prod_{a\\in A}\\pi(a)=1\n$$\nin the abelianization, counting multiplicities,",
+      "id": "abelianization-product",
+      "lean_fragment": "(A.map (Abelianization.of : DihedralGroup 4 → Abelianization (DihedralGroup 4))).prod = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and such that there are no bijections $b,c\\colon\\{1,\\ldots,8\\}\\to D_8$ with\n$$\nA=\\{\\!\\{b(i)c(i)^{-1}:1\\le i\\le 8\\}\\!\\}\n$$\nas multisets, or prove that no such $A$ exists.",
+      "id": "failure-of-right-quotient-realization",
+      "lean_fragment": "¬ ∃ b c : Fin 8 → DihedralGroup 4,\n      Function.Bijective b ∧ Function.Bijective c ∧\n        A = Finset.univ.val.map (fun i => b i * (c i)⁻¹)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-07480a42881969302025147524a113d507c3c2ac",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition asks for an eight-entry multiset with trivial product of its canonical images and no realization by the right quotients of two bijective enumerations. The cited general theorem gives an affirmative answer for the square dihedral group.",
+      "credit": "Mohsen Aliabadi posed Problem Seven dot Two in the second arXiv version of A Nonabelian Twist on Differences of Bijections. Trureturing proved the general existence theorem for finite nonabelian groups, which supplies the affirmative answer for this group.",
+      "motivation": "The canonical images of the right quotients of any two bijective enumerations multiply to the identity in the abelianization. Aliabadi asks whether the symmetry group of the square admits a counterexample to sufficiency of this necessary condition.",
+      "statement": "Let $D_8$ be the dihedral group of order eight, the symmetry group of a square, and let $\\pi \\colon D_8 \\to D_8/[D_8,D_8]$ be the canonical map to its abelianization. Find a multiset $A$ of eight elements of $D_8$ such that\n$$\n\\prod_{a\\in A}\\pi(a)=1\n$$\nin the abelianization, counting multiplicities, and such that there are no bijections $b,c\\colon\\{1,\\ldots,8\\}\\to D_8$ with\n$$\nA=\\{\\!\\{b(i)c(i)^{-1}:1\\le i\\le 8\\}\\!\\}\n$$\nas multisets, or prove that no such $A$ exists.",
+      "title": "Quotient multiset obstruction in the dihedral group of order eight"
+    },
+    "zh": {
+      "contribution": "形式化命题要求存在一个八项多重集，其典范像按重数相乘得到单位元，且无法由两个双射枚举的逐项右商实现。已登记的一般存在性定理特化到八阶二面体群即可给出肯定解答。",
+      "credit": "莫森·阿利亚巴迪在《双射之差的非阿贝尔变体》的 arXiv 第二版中独立提出问题七点二。Trureturing 证明了有限非阿贝尔群的一般存在性定理，取八阶二面体群即可回答本题。",
+      "motivation": "两个双射枚举的逐项右商在典范投影下的像，其乘积在阿贝尔化中等于单位元。阿利亚巴迪询问正方形的对称群中是否存在满足这个必要条件却无法商实现的多重集。",
+      "statement": "设 $D_8$ 为八阶二面体群，即正方形的对称群，并设 $\\pi \\colon D_8 \\to D_8/[D_8,D_8]$ 为到其阿贝尔化的典范映射。请找出由 $D_8$ 中八个元素组成的多重集 $A$，使其在阿贝尔化中满足\n$$\n\\prod_{a\\in A}\\pi(a)=1\n$$\n（乘积按重数计算），且不存在双射 $b,c\\colon\\{1,\\ldots,8\\}\\to D_8$ 使\n$$\nA=\\{\\!\\{b(i)c(i)^{-1}:1\\le i\\le 8\\}\\!\\}\n$$\n作为多重集成立，或证明这样的 $A$ 不存在。",
+      "title": "八阶二面体群的多重集商实现障碍"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-050012-7E5B-AliabadiDihedralOrderEightQuotientMultisetObstruction",
+  "review_scope": {
+    "boundary_cases": "The size includes all repeated entries and identity entries. Equality of multisets retains repetitions of right quotients. Indexing from zero or one gives equivalent finite index sets after reindexing.",
+    "correspondence": {
+      "conclusion": "A witness multiset satisfies the size and abelianization conditions and cannot be obtained as the multiset of right quotients from any pair of bijective enumerations. Proving this existence claim answers the constructive branch of the original question.",
+      "correspondence": "Lean uses the dihedral group of the square, its canonical abelianization map and multiset product on the projected entries. Adding one to each Lean index identifies the domain with the paper’s indices. Mapping the entire index multiset to the right quotients retains repetitions.",
+      "definitions": "Section Two counts multiset entries with multiplicity. Definition Two dot One uses two bijections from the same index set onto the group and multiplies the first image by the inverse of the second. Proposition Two dot Three takes the product of canonical images in the abelianization.",
+      "hypotheses": "The ambient group is the symmetry group of the square. The witness has cardinality eight with multiplicities and its canonical images multiply to the identity in the abelianization. Each realizing function must be a bijection onto the entire group.",
+      "reviewer": "site-review-GCw_KV2k0Q_vLCZiNWDjVR_Zagllwn1USXN_atIhTKM",
+      "scope": "The frozen target records the existential claim in Problem Seven dot Two. The neighboring general question in Problem Seven dot Six ranges over all finite nonabelian groups. The prior Trureturing theorem for that question applies by specializing to the square dihedral group.",
+      "source_statement": "Mohsen Aliabadi independently poses Problem Seven dot Two on page seventeen of the second arXiv version. He asks for an eight-entry multiset in the square dihedral group that satisfies the abelianization condition and has no quotient realization, or a proof of nonexistence."
+    },
+    "dependencies": "The source definitions come from Aliabadi’s Definition Two dot One and Proposition Two dot Three. The frozen proposition uses Mathlib. Its affirmative proof uses the cited fixed Trureturing existence theorem.",
+    "domains": "The multiset is taken in the group of the square. Each of the two enumerations ranges over a common eight-element index set and takes values in that whole group.",
+    "nonvacuity": "The square group admits bijections from the eight-element index set. The eightfold identity multiset satisfies the projected product condition and has a quotient realization using equal enumerations.",
+    "preparer": "site-publication-07480a42881969302025147524a113d507c3c2ac",
+    "reviewer": "site-review-GCw_KV2k0Q_vLCZiNWDjVR_Zagllwn1USXN_atIhTKM",
+    "source_sha256": "db417ca0e391506eac9a9878ccb2c6da6f33b46f67af4ddc481c689a60aa7c2e",
+    "target_digest": "f116ace75baeee2999a22a3624f0b80c25580f6f7607fa02d73bd4c745c3c248"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Mohsen Aliabadi"
+    ],
+    "locator": "Section Seven, Problem Seven dot Two, printed and PDF page seventeen",
+    "path": "README.md",
+    "prior_credit": "TrureTuring proved the general existence theorem for finite nonabelian groups. Its specialization to the dihedral group of order eight answers this question affirmatively.",
+    "revision": "07480a42881969302025147524a113d507c3c2ac",
+    "sha256": "db417ca0e391506eac9a9878ccb2c6da6f33b46f67af4ddc481c689a60aa7c2e"
+  },
+  "source_digest": "db417ca0e391506eac9a9878ccb2c6da6f33b46f67af4ddc481c689a60aa7c2e",
+  "sources": {
+    "README.md": {
+      "sha256": "db417ca0e391506eac9a9878ccb2c6da6f33b46f67af4ddc481c689a60aa7c2e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∃ A : Multiset (DihedralGroup 4),\n    A.card = 8 ∧\n    (A.map (Abelianization.of : DihedralGroup 4 → Abelianization (DihedralGroup 4))).prod = 1 ∧\n    ¬ ∃ b c : Fin 8 → DihedralGroup 4,\n      Function.Bijective b ∧ Function.Bijective c ∧\n        A = Finset.univ.val.map (fun i => b i * (c i)⁻¹)\n",
+    "state": "preparing",
+    "target_digest": "f116ace75baeee2999a22a3624f0b80c25580f6f7607fa02d73bd4c745c3c248"
+  },
+  "target_id": "proposition"
+}
