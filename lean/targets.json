@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-050012-7E5B-AliabadiDihedralOrderEightQuotientMultisetObstruction",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $D_8$ be the dihedral group of order eight, the symmetry group of a square, and let $\\pi \\colon D_8 \\to D_8/[D_8,D_8]$ be the canonical map to its abelianization. Find a multiset $A$ of eight elements of $D_8$ such that\n$$\n\\prod_{a\\in A}\\pi(a)=1\n$$\nin the abelianization, counting multiplicities, and such that there are no bijections $b,c\\colon\\{1,\\ldots,8\\}\\to D_8$ with\n$$\nA=\\{\\!\\{b(i)c(i)^{-1}:1\\le i\\le 8\\}\\!\\}\n$$\nas multisets, or prove that no such $A$ exists.",
+          "title": "Quotient multiset obstruction in the dihedral group of order eight",
+          "value": "Determines whether the abelianization condition suffices to realize multisets as right quotients of two bijections in the dihedral group of order eight."
+        },
+        "zh": {
+          "statement": "设 $D_8$ 为八阶二面体群，即正方形的对称群，并设 $\\pi \\colon D_8 \\to D_8/[D_8,D_8]$ 为到其阿贝尔化的典范映射。请找出由 $D_8$ 中八个元素组成的多重集 $A$，使其在阿贝尔化中满足\n$$\n\\prod_{a\\in A}\\pi(a)=1\n$$\n（乘积按重数计算），且不存在双射 $b,c\\colon\\{1,\\ldots,8\\}\\to D_8$ 使\n$$\nA=\\{\\!\\{b(i)c(i)^{-1}:1\\le i\\le 8\\}\\!\\}\n$$\n作为多重集成立，或证明这样的 $A$ 不存在。",
+          "title": "八阶二面体群的多重集商实现障碍",
+          "value": "判定在八阶二面体群中，阿贝尔化条件是否足以保证一个多重集可由两个双射的逐项右商实现。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Mohsen Aliabadi"
+        ],
+        "locator": "Section Seven, Problem Seven dot Two, printed and PDF page seventeen",
+        "path": "README.md",
+        "prior_credit": "TrureTuring proved the general existence theorem for finite nonabelian groups. Its specialization to the dihedral group of order eight answers this question affirmatively.",
+        "revision": "07480a42881969302025147524a113d507c3c2ac",
+        "sha256": "db417ca0e391506eac9a9878ccb2c6da6f33b46f67af4ddc481c689a60aa7c2e"
+      },
+      "state": "preparing",
+      "target_digest": "f116ace75baeee2999a22a3624f0b80c25580f6f7607fa02d73bd4c745c3c248"
+    }
+  }
 }
