@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The group identity and repeated values are permitted. The sum of all multiplicities still has to be exactly eight, including for a multiset supported at a single element.",
+      "clause": "group-and-cardinality",
+      "conclusion": "The existentially bound multiset is the witness shared by the cardinality, the product in the abelianization, and the failure of quotient realization.",
+      "definitions": "The subscript in the paper names the order of the group. The parameter in the Mathlib dihedral group denotes the number of vertices of the polygon. Four vertices give eight symmetries.",
+      "dependencies": "Problem Seven dot Two fixes the group, and Section Two gives the convention for multiplicities. Lean uses the Mathlib dihedral group and multiset cardinality.",
+      "hypotheses": "The witness has exactly eight entries in the specified group, each counted with its multiplicity. Lean uses multiset cardinality to record the same count.",
+      "nonvacuity": "The group contains the identity, which may be repeated eight times to satisfy the size requirement. The remaining conjuncts then test whether a candidate is an obstruction.",
+      "quantifiers": "Problem Seven dot Two fixes the square dihedral group and seeks one multiset. Lean binds an existential multiset before requiring its cardinality to be eight.",
+      "scope_and_credit": "Mohsen Aliabadi fixed the group of order eight in a separately numbered question. Trureturing subsequently proved the general theorem that supplies an affirmative answer.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Repeated entries contribute repeated factors. Entries in the commutator subgroup project to the identity and are still counted in the cardinality of the witness.",
+      "clause": "abelianization-product",
+      "conclusion": "The canonical images must multiply to the identity in the abelianization. The result is independent of the order because the quotient group is commutative.",
+      "definitions": "The projection to the quotient by the commutator subgroup is the canonical abelianization map. The Lean multiset map retains the multiplicities when projecting the entries.",
+      "dependencies": "Proposition Two dot Three on page six identifies the necessary condition and expressly counts multiplicities. Lean uses the Mathlib projection, multiset map, and multiset product.",
+      "hypotheses": "Proposition Two dot Three supplies the abelianization condition named in Problem Seven dot Two. The product is taken in the abelianization over the entire multiset.",
+      "nonvacuity": "Eight copies of the identity satisfy the projected product condition. Equal bijective enumerations realize that example, illustrating the additional force of the obstruction clause.",
+      "quantifiers": "The product condition applies to the same existential witness as the cardinality and obstruction clauses. Every occurrence in that multiset contributes one factor.",
+      "scope_and_credit": "Aliabadi invokes this condition in Problem Seven dot Two. His distinct family result in Section Six additionally requires a product-one ordering in the original group.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal bijections produce eight identity entries and are included among the candidate pairs. Quotient values may repeat at different indices, and the resulting multiset equality accounts for them.",
+      "clause": "failure-of-right-quotient-realization",
+      "conclusion": "The target asserts that some size-eight multiset with trivial projected product has no quotient realization. Its negation would answer the alternative branch asserting nonexistence.",
+      "definitions": "Definition Two dot One uses the first bijection’s value multiplied by the inverse of the second value at the same index. The map of the full index multiset preserves repetitions of the resulting quotients.",
+      "dependencies": "Definition Two dot One on page five states the pair-of-bijections definition. Lemma Two dot Two gives the equivalent permutation formulation. Lean follows the first formulation directly.",
+      "hypotheses": "Both enumerating functions use one common eight-element domain and have the whole group as their codomain. Adding one matches the Lean indices with the indices one through eight.",
+      "nonvacuity": "The index set and group both have eight elements, so bijections are available. Equal bijective enumerations realize the eightfold identity multiset and exhibit the realization predicate.",
+      "quantifiers": "For the chosen multiset, Lean negates the existence of two functions that are both bijections and jointly realize the multiset. Every possible realizing pair is thereby excluded.",
+      "scope_and_credit": "Aliabadi authored the exact dihedral question. Trureturing’s existence theorem for the separately numbered general question supplies the affirmative direction by specializing the group.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0494c5728e980fd458612bbdaefbbd14b53c446e0e27a0c8830f95299ad8867a",
+  "repository": "lean4human/L4H-20261211-050012-7E5B-AliabadiDihedralOrderEightQuotientMultisetObstruction",
+  "reviewer_operation": "site-review-GCw_KV2k0Q_vLCZiNWDjVR_Zagllwn1USXN_atIhTKM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Aliabadi’s Problem Seven dot Two fixes the eight-element dihedral group and asks for a size-eight multiset satisfying the abelianization condition and failing quotient realizability, or a proof of nonexistence. The three clauses cover the group and witness cardinality, the multiplicity-counted product of canonical images, and the negated existence of two bijections realizing the multiset of right quotients. The definitions come from Section Two. Lean states the existence branch of the question, whose negation is the stated alternative.",
+  "source_digest": "db417ca0e391506eac9a9878ccb2c6da6f33b46f67af4ddc481c689a60aa7c2e",
+  "target_id": "proposition"
+}
